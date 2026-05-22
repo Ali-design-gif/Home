@@ -7,6 +7,7 @@ import useSWR from 'swr'
 import { toast } from 'sonner'
 import { Heart, Share2, Minus, Plus, ChevronRight, Palette, Maximize, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { formatCurrency } from '@/lib/utils'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/lib/contexts/AuthContext'
@@ -245,7 +246,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
             </div>
 
             <p className="mt-4 text-2xl font-semibold text-[#2D2A26]">
-              ${totalPrice.toLocaleString()}
+              {formatCurrency(totalPrice)}
             </p>
 
             <p className="mt-4 text-[#2D2A26]/70">{product.shortDescription}</p>
@@ -369,7 +370,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                               {addon.name}
                             </span>
                             <span className="text-sm font-medium text-[#2D2A26]">
-                              +${addon.price}
+                              +{formatCurrency(addon.price)}
                             </span>
                           </button>
                         )
@@ -512,7 +513,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                     {item.name}
                   </h3>
                   <p className="mt-1 text-sm text-[#2D2A26]/60">
-                    ${item.basePrice?.toLocaleString()}
+                    {formatCurrency(item.basePrice)}
                   </p>
                 </div>
               </Link>

@@ -2,6 +2,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { formatCurrency } from '@/lib/utils'
+import { formatCurrency } from '@/lib/utils'
+import { formatCurrency } from '@/lib/utils'
 
 // Mock data for initial display (will be replaced with API data)
 const featuredCollections = [
@@ -200,7 +203,7 @@ export default function InteriorHomePage() {
                     {product.name}
                   </h3>
                   <p className="mt-1 text-sm text-[#2D2A26]/60">
-                    ${product.price.toLocaleString()}
+                    {formatCurrency(product.price)}
                   </p>
                 </div>
               </Link>

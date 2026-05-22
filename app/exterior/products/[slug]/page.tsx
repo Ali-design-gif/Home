@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/contexts/AuthContext";
 import { useCart } from "@/lib/contexts/CartContext";
 import { StoreHeader, StoreFooter } from "@/components/store";
 import { Button } from "@/components/ui/button";
+import { formatCurrency } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
   Heart,
@@ -25,6 +26,7 @@ import {
   ArrowLeft,
   Sparkles,
 } from "lucide-react";
+import { formatCurrency } from "@/lib/utils";
 
 interface Product {
   _id: string;
@@ -357,10 +359,10 @@ export default function ExteriorProductDetailPage() {
 
               {/* Price */}
               <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-light">${totalPrice.toLocaleString()}</span>
+                <span className="text-3xl font-light">{formatCurrency(totalPrice)}</span>
                 {totalPrice !== product.basePrice * quantity && (
                   <span className="text-muted-foreground line-through">
-                    ${(product.basePrice * quantity).toLocaleString()}
+                    {formatCurrency(product.basePrice * quantity)}
                   </span>
                 )}
               </div>
@@ -398,8 +400,7 @@ export default function ExteriorProductDetailPage() {
                               <span className="block font-medium">{value.label}</span>
                               {value.priceModifier !== 0 && (
                                 <span className="block text-xs text-muted-foreground mt-0.5">
-                                  {value.priceModifier > 0 ? "+" : ""}$
-                                  {value.priceModifier.toLocaleString()}
+                                  {value.priceModifier > 0 ? "+" : ""}{formatCurrency(value.priceModifier)}
                                 </span>
                               )}
                               {isSelected && (

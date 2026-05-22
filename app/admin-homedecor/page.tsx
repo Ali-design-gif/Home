@@ -1,8 +1,9 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from '@/lib/utils';
 import {
   Package,
   ShoppingCart,
@@ -12,8 +13,8 @@ import {
   TrendingUp,
   Clock,
   ArrowUpRight,
-} from "lucide-react";
-import Link from "next/link";
+} from 'lucide-react';
+import Link from 'next/link';
 
 interface DashboardStats {
   stats: {
@@ -45,20 +46,40 @@ interface DashboardStats {
 }
 
 const statCards = [
-  { key: "totalProducts", label: "Total Products", icon: Package, color: "bg-blue-500" },
-  { key: "totalInquiries", label: "Total Inquiries", icon: ShoppingCart, color: "bg-green-500" },
-  { key: "totalCustomizations", label: "Customizations", icon: Palette, color: "bg-purple-500" },
-  { key: "totalUsers", label: "Total Users", icon: Users, color: "bg-orange-500" },
+  {
+    key: 'totalProducts',
+    label: 'Total Products',
+    icon: Package,
+    color: 'bg-blue-500',
+  },
+  {
+    key: 'totalInquiries',
+    label: 'Total Inquiries',
+    icon: ShoppingCart,
+    color: 'bg-green-500',
+  },
+  {
+    key: 'totalCustomizations',
+    label: 'Customizations',
+    icon: Palette,
+    color: 'bg-purple-500',
+  },
+  {
+    key: 'totalUsers',
+    label: 'Total Users',
+    icon: Users,
+    color: 'bg-orange-500',
+  },
 ];
 
 const statusColors: Record<string, string> = {
-  pending: "bg-yellow-500/10 text-yellow-500",
-  reviewed: "bg-blue-500/10 text-blue-500",
-  quoted: "bg-purple-500/10 text-purple-500",
-  approved: "bg-green-500/10 text-green-500",
-  completed: "bg-green-500/10 text-green-500",
-  rejected: "bg-red-500/10 text-red-500",
-  cancelled: "bg-neutral-500/10 text-neutral-500",
+  pending: 'bg-yellow-500/10 text-yellow-500',
+  reviewed: 'bg-blue-500/10 text-blue-500',
+  quoted: 'bg-purple-500/10 text-purple-500',
+  approved: 'bg-green-500/10 text-green-500',
+  completed: 'bg-green-500/10 text-green-500',
+  rejected: 'bg-red-500/10 text-red-500',
+  cancelled: 'bg-neutral-500/10 text-neutral-500',
 };
 
 export default function AdminDashboard() {
@@ -68,13 +89,13 @@ export default function AdminDashboard() {
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const res = await fetch("/api/admin/dashboard");
+        const res = await fetch('/api/admin/dashboard');
         if (res.ok) {
           const data = await res.json();
           setData(data);
         }
       } catch (error) {
-        console.error("Error fetching dashboard:", error);
+        console.error('Error fetching dashboard:', error);
       } finally {
         setLoading(false);
       }
@@ -116,7 +137,9 @@ export default function AdminDashboard() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-serif mb-1">Dashboard</h1>
-        <p className="text-neutral-500">Welcome to Zee Collection Admin Panel</p>
+        <p className="text-neutral-500">
+          Welcome to Zee Collection Admin Panel
+        </p>
       </div>
 
       {/* Stats Grid */}
@@ -127,7 +150,9 @@ export default function AdminDashboard() {
             <Card key={card.key} className="bg-neutral-900 border-neutral-800">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <div className={`w-10 h-10 rounded-lg ${card.color} flex items-center justify-center`}>
+                  <div
+                    className={`w-10 h-10 rounded-lg ${card.color} flex items-center justify-center`}
+                  >
                     <card.icon className="w-5 h-5 text-white" />
                   </div>
                   <TrendingUp className="w-4 h-4 text-green-500" />
@@ -146,7 +171,9 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-neutral-500 mb-1">Estimated Revenue</p>
-              <p className="text-4xl font-light">${stats.estimatedRevenue.toLocaleString()}</p>
+              <p className="text-4xl font-light">
+                {formatCurrency(stats.estimatedRevenue)}
+              </p>
             </div>
             <div className="w-14 h-14 rounded-xl bg-green-500 flex items-center justify-center">
               <DollarSign className="w-7 h-7 text-white" />
@@ -161,8 +188,13 @@ export default function AdminDashboard() {
         <Card className="bg-neutral-900 border-neutral-800">
           <CardHeader className="border-b border-neutral-800">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg font-medium">Pending Inquiries</CardTitle>
-              <Badge variant="secondary" className="bg-yellow-500/10 text-yellow-500">
+              <CardTitle className="text-lg font-medium">
+                Pending Inquiries
+              </CardTitle>
+              <Badge
+                variant="secondary"
+                className="bg-yellow-500/10 text-yellow-500"
+              >
                 {stats.pendingInquiries} pending
               </Badge>
             </div>
@@ -177,14 +209,20 @@ export default function AdminDashboard() {
                     className="flex items-center justify-between p-4 hover:bg-neutral-800/50 transition-colors"
                   >
                     <div>
-                      <p className="font-medium text-sm">{inquiry.inquiryNumber}</p>
+                      <p className="font-medium text-sm">
+                        {inquiry.inquiryNumber}
+                      </p>
                       <p className="text-xs text-neutral-500 flex items-center gap-1 mt-1">
                         <Clock className="w-3 h-3" />
                         {new Date(inquiry.createdAt).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Badge className={statusColors[inquiry.status] || statusColors.pending}>
+                      <Badge
+                        className={
+                          statusColors[inquiry.status] || statusColors.pending
+                        }
+                      >
                         {inquiry.status}
                       </Badge>
                       <ArrowUpRight className="w-4 h-4 text-neutral-600" />
@@ -193,7 +231,9 @@ export default function AdminDashboard() {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-neutral-500">No recent inquiries</div>
+              <div className="p-8 text-center text-neutral-500">
+                No recent inquiries
+              </div>
             )}
           </CardContent>
         </Card>
@@ -202,8 +242,13 @@ export default function AdminDashboard() {
         <Card className="bg-neutral-900 border-neutral-800">
           <CardHeader className="border-b border-neutral-800">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg font-medium">Customization Requests</CardTitle>
-              <Badge variant="secondary" className="bg-purple-500/10 text-purple-500">
+              <CardTitle className="text-lg font-medium">
+                Customization Requests
+              </CardTitle>
+              <Badge
+                variant="secondary"
+                className="bg-purple-500/10 text-purple-500"
+              >
                 {stats.pendingCustomizations} pending
               </Badge>
             </div>
@@ -218,14 +263,20 @@ export default function AdminDashboard() {
                     className="flex items-center justify-between p-4 hover:bg-neutral-800/50 transition-colors"
                   >
                     <div>
-                      <p className="font-medium text-sm">{request.requestNumber}</p>
+                      <p className="font-medium text-sm">
+                        {request.requestNumber}
+                      </p>
                       <p className="text-xs text-neutral-500 flex items-center gap-1 mt-1">
                         <Clock className="w-3 h-3" />
                         {new Date(request.createdAt).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Badge className={statusColors[request.status] || statusColors.pending}>
+                      <Badge
+                        className={
+                          statusColors[request.status] || statusColors.pending
+                        }
+                      >
                         {request.status}
                       </Badge>
                       <ArrowUpRight className="w-4 h-4 text-neutral-600" />
@@ -234,7 +285,9 @@ export default function AdminDashboard() {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-neutral-500">No recent requests</div>
+              <div className="p-8 text-center text-neutral-500">
+                No recent requests
+              </div>
             )}
           </CardContent>
         </Card>

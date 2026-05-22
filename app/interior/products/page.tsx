@@ -7,6 +7,9 @@ import useSWR from 'swr'
 import { Search, SlidersHorizontal, Grid3X3, LayoutGrid, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { formatCurrency } from '@/lib/utils'
+import { formatCurrency } from '@/lib/utils'
+import { formatCurrency } from '@/lib/utils'
 import {
   Select,
   SelectContent,
@@ -37,10 +40,10 @@ const categories = [
 ]
 
 const priceRanges = [
-  { label: 'Under $1,000', min: 0, max: 1000 },
-  { label: '$1,000 - $2,500', min: 1000, max: 2500 },
-  { label: '$2,500 - $5,000', min: 2500, max: 5000 },
-  { label: 'Over $5,000', min: 5000, max: Infinity },
+  { label: 'Under PKR 300,000', min: 0, max: 300000 },
+  { label: 'PKR 300,000 - PKR 750,000', min: 300000, max: 750000 },
+  { label: 'PKR 750,000 - PKR 1,500,000', min: 750000, max: 1500000 },
+  { label: 'Over PKR 1,500,000', min: 1500000, max: Infinity },
 ]
 
 // Mock products for initial display
@@ -355,7 +358,7 @@ export default function InteriorProductsPage() {
                         {product.shortDescription}
                       </p>
                       <p className="mt-2 font-medium text-[#2D2A26]">
-                        ${product.basePrice?.toLocaleString()}
+                        {formatCurrency(product.basePrice)}
                       </p>
                     </div>
                   </Link>

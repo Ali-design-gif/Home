@@ -7,6 +7,7 @@ import useSWR from 'swr'
 import { Search, SlidersHorizontal, Grid3X3, LayoutGrid, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { formatCurrency } from '@/lib/utils'
 import {
   Select,
   SelectContent,
@@ -328,7 +329,7 @@ export default function ExteriorProductsPage() {
                         {product.shortDescription}
                       </p>
                       <p className="mt-2 font-bold text-[#1C1C1C]">
-                        ${product.basePrice?.toLocaleString()}
+                        {formatCurrency(product.basePrice)}
                       </p>
                     </div>
                   </Link>
