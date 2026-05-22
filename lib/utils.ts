@@ -16,12 +16,3 @@ export function formatCurrency(
     maximumFractionDigits: 2,
   }).format(amount);
 }
-
-export function formatCurrency(amount: number | string | undefined | null) {
-  const value = Number(amount || 0);
-  return new Intl.NumberFormat('en-PK', {
-    style: 'currency',
-    currency: 'PKR',
-    maximumFractionDigits: 2,
-  }).format(value);
-}

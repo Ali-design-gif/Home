@@ -1,31 +1,37 @@
-'use client'
+'use client';
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { useState } from 'react'
-import useSWR from 'swr'
-import { Search, SlidersHorizontal, Grid3X3, LayoutGrid, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { formatCurrency } from '@/lib/utils'
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState } from 'react';
+import useSWR from 'swr';
+import {
+  Search,
+  SlidersHorizontal,
+  Grid3X3,
+  LayoutGrid,
+  X,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { formatCurrency } from '@/lib/utils';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from '@/components/ui/select';
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Skeleton } from '@/components/ui/skeleton'
+} from '@/components/ui/sheet';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json())
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 const categories = [
   'Outdoor Living',
@@ -35,7 +41,7 @@ const categories = [
   'Fire Features',
   'Lighting',
   'Accessories',
-]
+];
 
 // Mock products for initial display
 const mockProducts = [
@@ -45,7 +51,12 @@ const mockProducts = [
     slug: 'monolith-outdoor-sofa',
     shortDescription: 'Modular concrete and steel sectional',
     basePrice: 6850,
-    images: [{ url: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=800&auto=format&fit=crop', alt: 'Monolith Outdoor Sofa' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=800&auto=format&fit=crop',
+        alt: 'Monolith Outdoor Sofa',
+      },
+    ],
     category: 'Outdoor Living',
   },
   {
@@ -54,7 +65,12 @@ const mockProducts = [
     slug: 'granite-dining-table',
     shortDescription: 'Solid granite top with steel frame',
     basePrice: 4200,
-    images: [{ url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop', alt: 'Granite Dining Table' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Granite Dining Table',
+      },
+    ],
     category: 'Dining',
   },
   {
@@ -63,7 +79,12 @@ const mockProducts = [
     slug: 'steel-frame-lounger',
     shortDescription: 'Adjustable weathered steel chaise',
     basePrice: 1890,
-    images: [{ url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop', alt: 'Steel Frame Lounger' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Steel Frame Lounger',
+      },
+    ],
     category: 'Lounging',
   },
   {
@@ -72,7 +93,12 @@ const mockProducts = [
     slug: 'concrete-planter-box',
     shortDescription: 'Hand-cast architectural planter',
     basePrice: 780,
-    images: [{ url: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop', alt: 'Concrete Planter Box' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop',
+        alt: 'Concrete Planter Box',
+      },
+    ],
     category: 'Planters',
   },
   {
@@ -81,7 +107,12 @@ const mockProducts = [
     slug: 'fire-pit-table',
     shortDescription: 'Gas-powered concrete fire feature',
     basePrice: 3450,
-    images: [{ url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop', alt: 'Fire Pit Table' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop',
+        alt: 'Fire Pit Table',
+      },
+    ],
     category: 'Fire Features',
   },
   {
@@ -90,37 +121,42 @@ const mockProducts = [
     slug: 'pathway-bollard-light',
     shortDescription: 'Architectural steel path lighting',
     basePrice: 420,
-    images: [{ url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop', alt: 'Pathway Bollard Light' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop',
+        alt: 'Pathway Bollard Light',
+      },
+    ],
     category: 'Lighting',
   },
-]
+];
 
 export default function ExteriorProductsPage() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState<string>('')
-  const [sort, setSort] = useState('-createdAt')
-  const [gridCols, setGridCols] = useState<2 | 3>(3)
-  const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<string>('');
+  const [sort, setSort] = useState('-createdAt');
+  const [gridCols, setGridCols] = useState<2 | 3>(3);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
-  const queryParams = new URLSearchParams()
-  queryParams.set('store', 'exterior')
-  if (search) queryParams.set('search', search)
-  if (category) queryParams.set('category', category)
-  queryParams.set('sort', sort)
+  const queryParams = new URLSearchParams();
+  queryParams.set('store', 'exterior');
+  if (search) queryParams.set('search', search);
+  if (category) queryParams.set('category', category);
+  queryParams.set('sort', sort);
 
   const { data, isLoading } = useSWR(
     `/api/products?${queryParams.toString()}`,
-    fetcher
-  )
+    fetcher,
+  );
 
-  const products = data?.products?.length > 0 ? data.products : mockProducts
+  const products = data?.products?.length > 0 ? data.products : mockProducts;
 
   const toggleCategory = (cat: string) => {
     setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    )
-  }
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
+    );
+  };
 
   return (
     <main className="min-h-screen">
@@ -215,7 +251,10 @@ export default function ExteriorProductsPage() {
                 <SelectContent>
                   <SelectItem value="all">All Categories</SelectItem>
                   {categories.map((cat) => (
-                    <SelectItem key={cat} value={cat.toLowerCase().replace(' ', '-')}>
+                    <SelectItem
+                      key={cat}
+                      value={cat.toLowerCase().replace(' ', '-')}
+                    >
                       {cat}
                     </SelectItem>
                   ))}
@@ -344,9 +383,9 @@ export default function ExteriorProductsPage() {
                 variant="outline"
                 className="mt-4 rounded-none"
                 onClick={() => {
-                  setSearch('')
-                  setCategory('')
-                  setSelectedCategories([])
+                  setSearch('');
+                  setCategory('');
+                  setSelectedCategories([]);
                 }}
               >
                 Clear filters
@@ -356,5 +395,5 @@ export default function ExteriorProductsPage() {
         </div>
       </section>
     </main>
-  )
+  );
 }

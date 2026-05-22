@@ -1,33 +1,37 @@
-'use client'
+'use client';
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { useState } from 'react'
-import useSWR from 'swr'
-import { Search, SlidersHorizontal, Grid3X3, LayoutGrid, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { formatCurrency } from '@/lib/utils'
-import { formatCurrency } from '@/lib/utils'
-import { formatCurrency } from '@/lib/utils'
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState } from 'react';
+import useSWR from 'swr';
+import {
+  Search,
+  SlidersHorizontal,
+  Grid3X3,
+  LayoutGrid,
+  X,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { formatCurrency } from '@/lib/utils';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from '@/components/ui/select';
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Skeleton } from '@/components/ui/skeleton'
+} from '@/components/ui/sheet';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json())
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 const categories = [
   'Living Room',
@@ -37,14 +41,14 @@ const categories = [
   'Storage',
   'Lighting',
   'Decor',
-]
+];
 
 const priceRanges = [
   { label: 'Under PKR 300,000', min: 0, max: 300000 },
   { label: 'PKR 300,000 - PKR 750,000', min: 300000, max: 750000 },
   { label: 'PKR 750,000 - PKR 1,500,000', min: 750000, max: 1500000 },
   { label: 'Over PKR 1,500,000', min: 1500000, max: Infinity },
-]
+];
 
 // Mock products for initial display
 const mockProducts = [
@@ -54,7 +58,12 @@ const mockProducts = [
     slug: 'oslo-lounge-chair',
     shortDescription: 'Elegant curved armchair with oak frame',
     basePrice: 2450,
-    images: [{ url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop', alt: 'Oslo Lounge Chair' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop',
+        alt: 'Oslo Lounge Chair',
+      },
+    ],
     category: 'Living Room',
   },
   {
@@ -63,7 +72,12 @@ const mockProducts = [
     slug: 'copenhagen-sofa',
     shortDescription: 'Three-seater sofa in premium bouclé fabric',
     basePrice: 4850,
-    images: [{ url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop', alt: 'Copenhagen Sofa' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Copenhagen Sofa',
+      },
+    ],
     category: 'Living Room',
   },
   {
@@ -72,7 +86,12 @@ const mockProducts = [
     slug: 'stockholm-coffee-table',
     shortDescription: 'Minimalist oak coffee table with brass details',
     basePrice: 1280,
-    images: [{ url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop', alt: 'Stockholm Coffee Table' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Stockholm Coffee Table',
+      },
+    ],
     category: 'Living Room',
   },
   {
@@ -81,7 +100,12 @@ const mockProducts = [
     slug: 'bergen-dining-chair',
     shortDescription: 'Sculptural dining chair in solid walnut',
     basePrice: 890,
-    images: [{ url: 'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop', alt: 'Bergen Dining Chair' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop',
+        alt: 'Bergen Dining Chair',
+      },
+    ],
     category: 'Dining',
   },
   {
@@ -90,7 +114,12 @@ const mockProducts = [
     slug: 'malmo-bed-frame',
     shortDescription: 'Platform bed with upholstered headboard',
     basePrice: 3200,
-    images: [{ url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop', alt: 'Malmö Bed Frame' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop',
+        alt: 'Malmö Bed Frame',
+      },
+    ],
     category: 'Bedroom',
   },
   {
@@ -99,39 +128,44 @@ const mockProducts = [
     slug: 'helsinki-sideboard',
     shortDescription: 'Mid-century credenza with sliding doors',
     basePrice: 2890,
-    images: [{ url: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format&fit=crop', alt: 'Helsinki Sideboard' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format&fit=crop',
+        alt: 'Helsinki Sideboard',
+      },
+    ],
     category: 'Storage',
   },
-]
+];
 
 export default function InteriorProductsPage() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState<string>('')
-  const [sort, setSort] = useState('-createdAt')
-  const [gridCols, setGridCols] = useState<2 | 3>(3)
-  const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<string>('');
+  const [sort, setSort] = useState('-createdAt');
+  const [gridCols, setGridCols] = useState<2 | 3>(3);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   // Build query string
-  const queryParams = new URLSearchParams()
-  queryParams.set('store', 'interior')
-  if (search) queryParams.set('search', search)
-  if (category) queryParams.set('category', category)
-  queryParams.set('sort', sort)
+  const queryParams = new URLSearchParams();
+  queryParams.set('store', 'interior');
+  if (search) queryParams.set('search', search);
+  if (category) queryParams.set('category', category);
+  queryParams.set('sort', sort);
 
   const { data, isLoading } = useSWR(
     `/api/products?${queryParams.toString()}`,
-    fetcher
-  )
+    fetcher,
+  );
 
   // Use mock data if no API data
-  const products = data?.products?.length > 0 ? data.products : mockProducts
+  const products = data?.products?.length > 0 ? data.products : mockProducts;
 
   const toggleCategory = (cat: string) => {
     setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
-    )
-  }
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
+    );
+  };
 
   return (
     <main className="min-h-screen">
@@ -373,9 +407,9 @@ export default function InteriorProductsPage() {
                 variant="outline"
                 className="mt-4"
                 onClick={() => {
-                  setSearch('')
-                  setCategory('')
-                  setSelectedCategories([])
+                  setSearch('');
+                  setCategory('');
+                  setSelectedCategories([]);
                 }}
               >
                 Clear filters
@@ -385,5 +419,5 @@ export default function InteriorProductsPage() {
         </div>
       </section>
     </main>
-  )
+  );
 }

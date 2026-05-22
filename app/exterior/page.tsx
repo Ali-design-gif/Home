@@ -1,8 +1,8 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { formatCurrency } from '@/lib/utils'
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
 
 // Mock data for initial display
 const featuredCollections = [
@@ -10,24 +10,27 @@ const featuredCollections = [
     id: '1',
     name: 'Outdoor Living',
     slug: 'outdoor-living',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
     description: 'Seating and lounging for your outdoor spaces',
   },
   {
     id: '2',
     name: 'Garden & Patio',
     slug: 'garden-patio',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1200&auto=format&fit=crop',
     description: 'Elegant furniture for gardens and patios',
   },
   {
     id: '3',
     name: 'Poolside',
     slug: 'poolside',
-    image: 'https://images.unsplash.com/photo-1572331165267-854da2b021aa?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1572331165267-854da2b021aa?q=80&w=1200&auto=format&fit=crop',
     description: 'Weather-resistant pieces for pool areas',
   },
-]
+];
 
 const featuredProducts = [
   {
@@ -35,30 +38,34 @@ const featuredProducts = [
     name: 'Monolith Outdoor Sofa',
     slug: 'monolith-outdoor-sofa',
     price: 6850,
-    image: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '2',
     name: 'Granite Dining Table',
     slug: 'granite-dining-table',
     price: 4200,
-    image: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '3',
     name: 'Steel Frame Lounger',
     slug: 'steel-frame-lounger',
     price: 1890,
-    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '4',
     name: 'Concrete Planter Box',
     slug: 'concrete-planter-box',
     price: 780,
-    image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=800&auto=format&fit=crop',
   },
-]
+];
 
 export default function ExteriorHomePage() {
   return (
@@ -73,7 +80,7 @@ export default function ExteriorHomePage() {
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1C1C1C]/90 via-[#1C1C1C]/60 to-transparent" />
-        
+
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 lg:px-8">
           <span className="text-xs font-bold uppercase tracking-[0.4em] text-[#7A6F5D]">
             Architectural Collection
@@ -226,7 +233,7 @@ export default function ExteriorHomePage() {
                 beautifully and withstand the elements. Each piece is engineered
                 for longevity without sacrificing design integrity.
               </p>
-              
+
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 <div className="border-l-2 border-[#1A3A2F] pl-4">
                   <h3 className="font-bold uppercase tracking-wide text-[#1C1C1C]">
@@ -262,7 +269,7 @@ export default function ExteriorHomePage() {
                 </div>
               </div>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
               <div className="relative aspect-[3/4]">
                 <Image
@@ -314,5 +321,5 @@ export default function ExteriorHomePage() {
         </div>
       </section>
     </main>
-  )
+  );
 }

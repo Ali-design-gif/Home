@@ -1,19 +1,28 @@
-'use client'
+'use client';
 
-import { useState, use } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import useSWR from 'swr'
-import { toast } from 'sonner'
-import { Heart, Share2, Minus, Plus, ChevronRight, Palette, Maximize, Package } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { formatCurrency } from '@/lib/utils'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Skeleton } from '@/components/ui/skeleton'
-import { useAuth } from '@/lib/contexts/AuthContext'
-import { useCart } from '@/lib/contexts/CartContext'
+import { useState, use } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import useSWR from 'swr';
+import { toast } from 'sonner';
+import {
+  Heart,
+  Share2,
+  Minus,
+  Plus,
+  ChevronRight,
+  Palette,
+  Maximize,
+  Package,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/lib/contexts/AuthContext';
+import { useCart } from '@/lib/contexts/CartContext';
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json())
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 // Mock product for initial display
 const mockProduct = {
@@ -28,9 +37,21 @@ Each chair is meticulously constructed by skilled artisans in our Copenhagen wor
   category: 'Living Room',
   basePrice: 2450,
   images: [
-    { url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1200&auto=format&fit=crop', alt: 'Oslo Lounge Chair - Front view', isPrimary: true },
-    { url: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=1200&auto=format&fit=crop', alt: 'Oslo Lounge Chair - Side view', isPrimary: false },
-    { url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop', alt: 'Oslo Lounge Chair - In room', isPrimary: false },
+    {
+      url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1200&auto=format&fit=crop',
+      alt: 'Oslo Lounge Chair - Front view',
+      isPrimary: true,
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=1200&auto=format&fit=crop',
+      alt: 'Oslo Lounge Chair - Side view',
+      isPrimary: false,
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop',
+      alt: 'Oslo Lounge Chair - In room',
+      isPrimary: false,
+    },
   ],
   dimensions: { width: 75, height: 85, depth: 80, unit: 'cm' },
   materials: ['Oak', 'Bouclé Fabric', 'Brass'],
@@ -49,15 +70,23 @@ Each chair is meticulously constructed by skilled artisans in our Copenhagen wor
       { name: 'Terracotta', hex: '#C04000', priceModifier: 50 },
     ],
     sizes: [
-      { name: 'Standard', dimensions: { width: 75, height: 85, depth: 80 }, priceModifier: 0 },
-      { name: 'Large', dimensions: { width: 85, height: 90, depth: 85 }, priceModifier: 300 },
+      {
+        name: 'Standard',
+        dimensions: { width: 75, height: 85, depth: 80 },
+        priceModifier: 0,
+      },
+      {
+        name: 'Large',
+        dimensions: { width: 85, height: 90, depth: 85 },
+        priceModifier: 300,
+      },
     ],
     addons: [
       { name: 'Ottoman', price: 650, image: '' },
       { name: 'Lumbar Cushion', price: 120, image: '' },
     ],
   },
-}
+};
 
 const relatedProducts = [
   {
@@ -66,7 +95,12 @@ const relatedProducts = [
     slug: 'copenhagen-sofa',
     shortDescription: 'Three-seater sofa in premium bouclé',
     basePrice: 4850,
-    images: [{ url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop', alt: 'Copenhagen Sofa' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Copenhagen Sofa',
+      },
+    ],
   },
   {
     _id: '3',
@@ -74,7 +108,12 @@ const relatedProducts = [
     slug: 'stockholm-coffee-table',
     shortDescription: 'Minimalist oak coffee table',
     basePrice: 1280,
-    images: [{ url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop', alt: 'Stockholm Coffee Table' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Stockholm Coffee Table',
+      },
+    ],
   },
   {
     _id: '4',
@@ -82,77 +121,90 @@ const relatedProducts = [
     slug: 'bergen-side-table',
     shortDescription: 'Sculptural walnut side table',
     basePrice: 680,
-    images: [{ url: 'https://images.unsplash.com/photo-1499933374294-4584851497cc?q=80&w=800&auto=format&fit=crop', alt: 'Bergen Side Table' }],
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1499933374294-4584851497cc?q=80&w=800&auto=format&fit=crop',
+        alt: 'Bergen Side Table',
+      },
+    ],
   },
-]
+];
 
-export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params)
-  const { user } = useAuth()
-  const { addToCart } = useCart()
-  
-  const [selectedImage, setSelectedImage] = useState(0)
-  const [quantity, setQuantity] = useState(1)
-  const [selectedMaterial, setSelectedMaterial] = useState(0)
-  const [selectedColor, setSelectedColor] = useState(0)
-  const [selectedSize, setSelectedSize] = useState(0)
-  const [selectedAddons, setSelectedAddons] = useState<number[]>([])
-  const [isAddingToCart, setIsAddingToCart] = useState(false)
+export default function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
+  const { user } = useAuth();
+  const { addToCart } = useCart();
 
-  const { data, isLoading } = useSWR(`/api/products/${slug}`, fetcher)
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedMaterial, setSelectedMaterial] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(0);
+  const [selectedSize, setSelectedSize] = useState(0);
+  const [selectedAddons, setSelectedAddons] = useState<number[]>([]);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
 
-  const product = data?.product || mockProduct
-  const related = data?.relatedProducts || relatedProducts
+  const { data, isLoading } = useSWR(`/api/products/${slug}`, fetcher);
+
+  const product = data?.product || mockProduct;
+  const related = data?.relatedProducts || relatedProducts;
 
   // Calculate total price
   const calculatePrice = () => {
-    let price = product.basePrice
+    let price = product.basePrice;
     if (product.customizationOptions) {
-      price += product.customizationOptions.materials?.[selectedMaterial]?.priceModifier || 0
-      price += product.customizationOptions.colors?.[selectedColor]?.priceModifier || 0
-      price += product.customizationOptions.sizes?.[selectedSize]?.priceModifier || 0
+      price +=
+        product.customizationOptions.materials?.[selectedMaterial]
+          ?.priceModifier || 0;
+      price +=
+        product.customizationOptions.colors?.[selectedColor]?.priceModifier ||
+        0;
+      price +=
+        product.customizationOptions.sizes?.[selectedSize]?.priceModifier || 0;
       selectedAddons.forEach((addonIndex) => {
-        price += product.customizationOptions.addons?.[addonIndex]?.price || 0
-      })
+        price += product.customizationOptions.addons?.[addonIndex]?.price || 0;
+      });
     }
-    return price
-  }
+    return price;
+  };
 
-  const totalPrice = calculatePrice()
+  const totalPrice = calculatePrice();
 
   const handleAddToCart = async () => {
     if (!user) {
-      toast.error('Please login to add items to cart')
-      return
+      toast.error('Please login to add items to cart');
+      return;
     }
 
-    setIsAddingToCart(true)
+    setIsAddingToCart(true);
     try {
       const customizations = {
-        material: product.customizationOptions?.materials?.[selectedMaterial]?.name,
+        material:
+          product.customizationOptions?.materials?.[selectedMaterial]?.name,
         color: product.customizationOptions?.colors?.[selectedColor]?.name,
         size: product.customizationOptions?.sizes?.[selectedSize]?.name,
         addons: selectedAddons.map(
-          (i) => product.customizationOptions?.addons?.[i]?.name
+          (i) => product.customizationOptions?.addons?.[i]?.name,
         ),
-      }
+      };
 
-      await addToCart(product._id, quantity, customizations, totalPrice)
-      toast.success('Added to cart')
+      await addToCart(product._id, quantity, customizations, totalPrice);
+      toast.success('Added to cart');
     } catch (error) {
-      toast.error('Failed to add to cart')
+      toast.error('Failed to add to cart');
     } finally {
-      setIsAddingToCart(false)
+      setIsAddingToCart(false);
     }
-  }
+  };
 
   const toggleAddon = (index: number) => {
     setSelectedAddons((prev) =>
-      prev.includes(index)
-        ? prev.filter((i) => i !== index)
-        : [...prev, index]
-    )
-  }
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
+    );
+  };
 
   if (isLoading) {
     return (
@@ -168,7 +220,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </main>
-    )
+    );
   }
 
   return (
@@ -276,11 +328,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                             {material.name}
                             {material.priceModifier > 0 && (
                               <span className="ml-1 text-xs">
-                                (+${material.priceModifier})
+                                (+{formatCurrency(material.priceModifier)})
                               </span>
                             )}
                           </button>
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -293,7 +345,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                       <Palette className="h-4 w-4" />
                       Color:{' '}
                       <span className="font-normal text-[#2D2A26]/70">
-                        {product.customizationOptions.colors[selectedColor]?.name}
+                        {
+                          product.customizationOptions.colors[selectedColor]
+                            ?.name
+                        }
                       </span>
                     </h3>
                     <div className="mt-3 flex flex-wrap gap-3">
@@ -310,7 +365,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                             style={{ backgroundColor: color.hex }}
                             title={color.name}
                           />
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -338,11 +393,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                             {size.name}
                             {size.priceModifier > 0 && (
                               <span className="ml-1 text-xs">
-                                (+${size.priceModifier})
+                                (+{formatCurrency(size.priceModifier)})
                               </span>
                             )}
                           </button>
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -373,7 +428,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                               +{formatCurrency(addon.price)}
                             </span>
                           </button>
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -449,9 +504,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               </TabsList>
               <TabsContent value="description" className="mt-6">
                 <div className="prose prose-sm max-w-none text-[#2D2A26]/80">
-                  {product.description?.split('\n\n').map((para: string, i: number) => (
-                    <p key={i}>{para}</p>
-                  ))}
+                  {product.description
+                    ?.split('\n\n')
+                    .map((para: string, i: number) => (
+                      <p key={i}>{para}</p>
+                    ))}
                 </div>
               </TabsContent>
               <TabsContent value="dimensions" className="mt-6">
@@ -473,10 +530,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               <TabsContent value="materials" className="mt-6">
                 <ul className="space-y-2">
                   {product.materials?.map((material: string) => (
-                    <li
-                      key={material}
-                      className="text-sm text-[#2D2A26]/70"
-                    >
+                    <li key={material} className="text-sm text-[#2D2A26]/70">
                       {material}
                     </li>
                   ))}
@@ -522,5 +576,5 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
     </main>
-  )
+  );
 }

@@ -1,10 +1,8 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { formatCurrency } from '@/lib/utils'
-import { formatCurrency } from '@/lib/utils'
-import { formatCurrency } from '@/lib/utils'
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
 
 // Mock data for initial display (will be replaced with API data)
 const featuredCollections = [
@@ -12,24 +10,27 @@ const featuredCollections = [
     id: '1',
     name: 'Living Room',
     slug: 'living-room',
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop',
     description: 'Sofas, armchairs, and accent pieces for your living space',
   },
   {
     id: '2',
     name: 'Bedroom',
     slug: 'bedroom',
-    image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop',
     description: 'Beds, nightstands, and dressers for peaceful rest',
   },
   {
     id: '3',
     name: 'Dining',
     slug: 'dining',
-    image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=1200&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=1200&auto=format&fit=crop',
     description: 'Tables and chairs for memorable gatherings',
   },
-]
+];
 
 const featuredProducts = [
   {
@@ -37,30 +38,34 @@ const featuredProducts = [
     name: 'Oslo Lounge Chair',
     slug: 'oslo-lounge-chair',
     price: 2450,
-    image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '2',
     name: 'Copenhagen Sofa',
     slug: 'copenhagen-sofa',
     price: 4850,
-    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '3',
     name: 'Stockholm Coffee Table',
     slug: 'stockholm-coffee-table',
     price: 1280,
-    image: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: '4',
     name: 'Bergen Dining Chair',
     slug: 'bergen-dining-chair',
     price: 890,
-    image: 'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop',
   },
-]
+];
 
 export default function InteriorHomePage() {
   return (
@@ -75,7 +80,7 @@ export default function InteriorHomePage() {
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/70 to-transparent" />
-        
+
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 lg:px-8">
           <span className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-[#B8A076]">
             New Collection 2024
@@ -321,5 +326,5 @@ export default function InteriorHomePage() {
         </div>
       </section>
     </main>
-  )
+  );
 }
